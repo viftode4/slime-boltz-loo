@@ -1,0 +1,32 @@
+name: boltzp20
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [7H22_YX6_P20, 7H1U_A1AJR_P20, 5H4I_7HQ_P20]
+    env:
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: boltzp20
+        run: |
+          pip install -q boltz
+          cd in
+          s=$(date +%s)
+          boltz predict $ID.yaml --accelerator cpu --out_dir ../out --override --output_format pdb > ../log.txt 2>&1 || true
+          echo "$ID exit=$? seconds=$(( $(date +%s)-s ))" > ../timing.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boltz-${{ matrix.id }}
+          path: |
+            out
+            log.txt
+            timing.txt
