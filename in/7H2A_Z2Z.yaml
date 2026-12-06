@@ -1,0 +1,22 @@
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: SMGKSVDMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVEE
+      msa: empty
+  - protein:
+      id: B
+      sequence: MKEVKKGETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKREEETPVE
+      msa: empty
+  - ligand:
+      id: L
+      smiles: 'CS(=O)(=O)c1cccc2c1nccc2'
+constraints:
+  - pocket:
+      binder: L
+      contacts: [["B", 41], ["B", 45], ["B", 46], ["B", 58], ["B", 59], ["B", 60], ["B", 61]]
+      max_distance: 6
+templates:
+  - cif: 29HN.cif
+    force: true
+    threshold: 2
