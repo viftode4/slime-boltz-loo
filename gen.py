@@ -10,7 +10,11 @@ seqA='SMGKSVDMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVEE'
 seqB='MKEVKKGETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKREEETPVE'
 smi=json.load(open(OB+'chemcomp_smiles.json'))
 rows=list(csv.reader(open(OB+'loo.csv')))[1:]
-n=int(sys.argv[1]) if len(sys.argv)>1 else 6
+import argparse
+ap=argparse.ArgumentParser(); ap.add_argument('n',type=int,nargs='?',default=6)
+ap.add_argument('--residues',help='JSON [[chain,authseq],...] fixed pocket instead of per-ligand crystal pocket')
+a=ap.parse_args(); n=a.n
+fixed=json.loads(a.residues) if a.residues else None
 out=0
 for r in rows:
     id=r[0]; comp=id.split('_')[1]
@@ -25,7 +29,7 @@ for r in rows:
     for ch,rn,x in atoms:
         if min(math.dist(x,y) for y in lig)<4.5: res.add((ch,rn))
     cont=[]
-    for ch,rn in sorted(res):
+    for ch,rn in (sorted(map(tuple,fixed)) if fixed else sorted(res)):
         k=m.get((ch,rn))
         if k: cont.append([k[0],k[1]])
     # sanity: chain ids in label_asym are A,B
